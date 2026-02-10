@@ -1,0 +1,6 @@
+{
+  "items": [
+    { "id": 1, "title": "Manzana", "price": 10.5, "quantity": 4, "completed": false },
+    { "id": 2, "title": "Naranja", "price": 8.5, "quantity": 2, "completed": true }
+  ]
+}

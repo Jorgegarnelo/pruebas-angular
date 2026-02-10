@@ -5,6 +5,16 @@
   border-bottom: 1px solid #eee;
 }
 
+.completed{
+  text-decoration: line-through;
+  color: gray;
+  opacity: 0.6;
+}
+
+.completed .total {
+  color: gray;
+}
+
 .title {
   width: 40%;
   display: flex;

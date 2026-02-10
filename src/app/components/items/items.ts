@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+
+import { Component, OnInit, inject } from '@angular/core';
+import { ItemService } from '../../services/item.service';
 import { Item } from '../../models/item';
 import { ItemComponent } from "../item/item";
 
@@ -13,32 +15,17 @@ export class Items implements OnInit {
 
   items: Item[] = [];
 
+  private itemService = inject(ItemService);
+
   ngOnInit(): void{
-    this.items = [
-      {
-      id: 0,
-      title: 'manzana',
-      price: 10.5,
-      quantity: 4,
-      completed: false
+   this.itemService.getItems().subscribe({
+    next: (datos) => {
+      this.items = datos;
     },
-    {
-      id: 1,
-      title: 'Naranja',
-      price: 8.5,
-      quantity: 2,
-      completed: true
-    },
-
-    {
-      id: 2,
-      title: 'Melón',
-      price: 7.5,
-      quantity: 3,
-      completed: true
+    error: (err) => {
+      console.error('El servidor no esta en funcionamiento', err);
     }
-
-  ];
+   });
   }
 
   deleteItem(item: Item){
