@@ -1,0 +1,7 @@
+<div>
+  @for (i of items; track i.id) {
+    <app-item [item]="i"(deleteItem)="deleteItem($event)"></app-item>
+  } @empty {
+    <p>La lista está vacía.</p>
+  }
+</div>
